@@ -1,0 +1,166 @@
+
+<div class="app-shell" [class.dark]="darkMode">
+
+  <aside class="sidebar">
+    <div class="brand">
+      <div class="brand-icon">IB</div>
+      <div>
+        <h2>Interview Book</h2>
+        <small>My Learning Space</small>
+      </div>
+    </div>
+
+    <p class="menu-label">MENU</p>
+
+    <button class="nav-item"
+      [class.active]="selectedCategory === 'All'"
+      (click)="selectCategory('All')">
+      <span>▦</span> Dashboard
+    </button>
+
+    <p class="menu-label">CATEGORIES</p>
+
+    <button *ngFor="let category of categories"
+      class="nav-item"
+      [class.active]="selectedCategory === category"
+      (click)="selectCategory(category)">
+      <span>▸</span>
+      {{ category }}
+      <span class="count">
+        {{ category === 'All' ? questions.length : categoryCount(category) }}
+      </span>
+    </button>
+
+    <div class="sidebar-footer">Made for my growth 🚀</div>
+  </aside>
+
+  <main class="main-content">
+
+    <header class="topbar">
+      <div>
+        <h1>My Interview Preparation</h1>
+        <p>Learn, revise and crack your next interview.</p>
+      </div>
+      <button class="theme-btn" (click)="toggleTheme()">
+        {{ darkMode ? '☀️ Light' : '🌙 Dark' }}
+      </button>
+    </header>
+
+    <section class="stats-grid">
+      <div class="stat-card">
+        <span>Total Questions</span>
+        <h2>{{ questions.length }}</h2>
+        <small>Ready to revise</small>
+      </div>
+      <div class="stat-card">
+        <span>Categories</span>
+        <h2>{{ totalCategories }}</h2>
+        <small>Technical subjects</small>
+      </div>
+      <div class="stat-card">
+        <span>Intermediate</span>
+        <h2>{{ intermediateCount }}</h2>
+        <small>Experience-level questions</small>
+      </div>
+      <div class="stat-card">
+        <span>Advanced</span>
+        <h2>{{ advancedCount }}</h2>
+        <small>Advanced preparation</small>
+      </div>
+    </section>
+
+    <section class="toolbar">
+      <input type="text"
+        [(ngModel)]="searchText"
+        placeholder="Search questions, answers or topics..." />
+
+      <button class="practice-btn" (click)="startPractice()">
+        ⚡ Practice Mode
+      </button>
+    </section>
+
+    <div class="content-grid">
+
+      <section class="question-panel">
+        <div class="panel-heading">
+          <h2>{{ selectedCategory }}</h2>
+          <p>{{ filteredQuestions.length }} questions available</p>
+        </div>
+
+        <div *ngFor="let q of filteredQuestions"
+          class="question-card"
+          [class.selected]="selectedQuestion?.id === q.id"
+          (click)="openQuestion(q)">
+
+          <div class="question-meta">
+            <span class="topic">{{ q.topic }}</span>
+            <span class="level" [class.advanced]="q.level === 'Advanced'">
+              {{ q.level }}
+            </span>
+          </div>
+
+          <h3>{{ q.question }}</h3>
+          <small>{{ q.category }}</small>
+        </div>
+
+        <p *ngIf="filteredQuestions.length === 0" class="empty">
+          No questions found.
+        </p>
+      </section>
+
+      <section class="answer-panel">
+
+        <div *ngIf="!selectedQuestion" class="welcome">
+          <div class="welcome-icon">📚</div>
+          <h2>Select a Question</h2>
+          <p>Select any question from the list to read its answer.</p>
+        </div>
+
+        <div *ngIf="selectedQuestion as q">
+
+          <div class="question-meta">
+            <span class="topic">{{ q.category }}</span>
+            <span class="level">{{ q.level }}</span>
+          </div>
+
+          <p class="section-label">
+            {{ practiceMode ? 'PRACTICE QUESTION' : 'INTERVIEW QUESTION' }}
+          </p>
+
+          <h2 class="answer-question">{{ q.question }}</h2>
+
+          <button class="show-btn" (click)="toggleAnswer()">
+            {{ showAnswer ? 'Hide Answer' : 'Show Answer' }}
+          </button>
+
+          <div *ngIf="showAnswer" class="answer-content">
+
+            <h3>Answer</h3>
+            <p class="answer-text">{{ q.answer }}</p>
+
+            <div *ngIf="q.codeExample">
+              <h3>Code Example</h3>
+              <div class="code-header">{{ q.language || 'Code' }}</div>
+              <pre><code>{{ q.codeExample }}</code></pre>
+            </div>
+
+            <div class="important-section">
+              <h3>Important Points</h3>
+              <ul>
+                <li *ngFor="let point of q.importantPoints">
+                  {{ point }}
+                </li>
+              </ul>
+            </div>
+
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <footer>
+      My Interview Book © 2026 · Keep Learning, Keep Growing.
+    </footer>
+
+  </main>
+</div>
