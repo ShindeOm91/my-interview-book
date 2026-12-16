@@ -27,6 +27,7 @@ export class AppComponent {
   showAnswer = false;
   practiceMode = false;
   darkMode = false;
+  mobileAnswerView = false;
 
   get filteredQuestions(): Question[] {
     return this.questions.filter(q => {
@@ -62,16 +63,18 @@ export class AppComponent {
   }
 
   selectCategory(category: string): void {
-    this.selectedCategory = category;
-    this.selectedQuestion = null;
-    this.showAnswer = false;
-  }
+  this.selectedCategory = category;
+  this.selectedQuestion = null;
+  this.showAnswer = false;
+  this.mobileAnswerView = false;
+}
 
   openQuestion(question: Question): void {
-    this.selectedQuestion = question;
-    this.showAnswer = false;
-    this.practiceMode = false;
-  }
+  this.selectedQuestion = question;
+  this.showAnswer = false;
+  this.practiceMode = false;
+  this.mobileAnswerView = true;
+}
 
   toggleAnswer(): void {
     this.showAnswer = !this.showAnswer;
@@ -87,6 +90,11 @@ export class AppComponent {
     this.selectedQuestion = this.filteredQuestions[index];
     this.practiceMode = true;
     this.showAnswer = false;
+    this.mobileAnswerView = true;
+  }
+
+  backToQuestions(): void {
+    this.mobileAnswerView = false;
   }
 
   toggleTheme(): void {

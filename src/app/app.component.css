@@ -592,3 +592,108 @@ footer { padding: 30px 0 10px; text-align: center; color: #777e9e; font-size: 10
   color: #9690aa;
 }
 
+/* ==================================
+   MOBILE APP EXPERIENCE
+================================== */
+
+.mobile-back-btn {
+  display: none;
+}
+
+@media (max-width: 650px) {
+
+  .app-shell {
+    min-height: 100dvh;
+  }
+
+  .main-content {
+    width: 100%;
+    min-width: 0;
+    padding: 15px 12px 25px;
+  }
+
+  /* Hide dashboard when answer is open */
+  .app-shell.mobile-answer-view .sidebar,
+  .app-shell.mobile-answer-view .topbar,
+  .app-shell.mobile-answer-view .hero,
+  .app-shell.mobile-answer-view .section-heading,
+  .app-shell.mobile-answer-view .stats-grid,
+  .app-shell.mobile-answer-view .toolbar,
+  .app-shell.mobile-answer-view footer {
+    display: none;
+  }
+
+  /* Only show answer panel */
+  .app-shell.mobile-answer-view .content-grid {
+    display: block;
+    width: 100%;
+  }
+
+  .app-shell.mobile-answer-view .question-panel {
+    display: none;
+  }
+
+  .app-shell.mobile-answer-view .answer-panel {
+    display: block;
+    width: 100%;
+    min-height: calc(100dvh - 30px);
+    padding: 20px 16px 30px;
+    border-radius: 18px;
+    overflow: visible;
+  }
+
+  /* Back button */
+  .app-shell.mobile-answer-view .mobile-back-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 11px 15px;
+    margin-bottom: 24px;
+    border: 1px solid #ffffff25;
+    border-radius: 10px;
+    background: #ffffff12;
+    color: inherit;
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+  }
+
+  /* Answer typography */
+  .app-shell.mobile-answer-view .answer-question {
+    font-size: 21px;
+    line-height: 1.5;
+    margin: 14px 0 20px;
+  }
+
+  .app-shell.mobile-answer-view .show-btn {
+    width: 100%;
+    padding: 14px;
+    font-size: 12px;
+  }
+
+  .app-shell.mobile-answer-view .answer-content {
+    margin-top: 25px;
+  }
+
+  .app-shell.mobile-answer-view .answer-text {
+    font-size: 14px;
+    line-height: 1.85;
+  }
+
+  .app-shell.mobile-answer-view .important-section {
+    padding: 15px;
+    margin-top: 20px;
+  }
+
+  .app-shell.mobile-answer-view .important-section li {
+    font-size: 13px;
+    line-height: 1.7;
+  }
+
+  .app-shell.mobile-answer-view pre {
+    font-size: 11px;
+    white-space: pre;
+    overflow-x: auto;
+    max-width: 100%;
+  }
+}

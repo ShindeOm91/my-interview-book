@@ -1,5 +1,7 @@
 
-<div class="app-shell" [class.dark]="darkMode">
+<div class="app-shell"
+     [class.dark]="darkMode"
+     [class.mobile-answer-view]="mobileAnswerView">
 
   <aside class="sidebar glass">
     <div class="brand">
@@ -159,6 +161,9 @@
       </section>
 
       <section class="answer-panel glass">
+        <button class="mobile-back-btn" (click)="backToQuestions()">
+          ← Back to Questions
+        </button>
 
         <div *ngIf="!selectedQuestion" class="welcome">
           <div class="welcome-icon">✧</div>
