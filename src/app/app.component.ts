@@ -4,6 +4,9 @@ import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { QUESTIONS } from './data/questions';
 import { Question } from './models/question.model';
+import { DomSanitizer, SafeResourceUrl } from '@angular/platform-browser';
+import { VIDEOS } from './data/videos';
+import { LearningVideo } from './models/video.model';
 
 @Component({
   selector: 'app-root',
@@ -28,6 +31,10 @@ export class AppComponent {
   practiceMode = false;
   darkMode = false;
   mobileAnswerView = false;
+  videos = VIDEOS;
+  selectedVideo: LearningVideo | null = null;
+
+  constructor(private sanitizer: DomSanitizer) {}
 
   get filteredQuestions(): Question[] {
     return this.questions.filter(q => {
@@ -131,5 +138,19 @@ nextQuestion(): void {
   this.openQuestion(
     this.filteredQuestions[this.currentQuestionIndex + 1]
   );
+}
+
+getVideoEmbedUrl(url: string): SafeResourceUrl {
+  const videoId = url.includes('youtu.be/')
+    ? url.split('youtu.be/')[1].split(/[?&]/)[0]
+    : new URL(url).searchParams.get('v');
+
+  return this.sanitizer.bypassSecurityTrustResourceUrl(
+    `https://www.youtube.com/embed/${videoId}`
+  );
+}
+
+selectVideo(video: LearningVideo): void {
+  this.selectedVideo = video;
 }
 }

@@ -754,3 +754,172 @@ footer { padding: 30px 0 10px; text-align: center; color: #777e9e; font-size: 10
   color: #77718e;
 }
 
+/* Java Learning Videos */
+
+.video-section {
+  margin-top: 25px;
+  padding: 25px;
+  border-radius: 20px;
+}
+
+.video-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 22px;
+  gap: 15px;
+}
+
+.video-header h2 {
+  font-size: 21px;
+  margin-bottom: 7px;
+}
+
+.video-header p {
+  font-size: 12px;
+  opacity: 0.65;
+}
+
+.video-count {
+  padding: 8px 14px;
+  border-radius: 20px;
+  background: #8c6cff22;
+  color: #a995ff;
+  font-size: 12px;
+}
+
+.video-layout {
+  display: grid;
+  grid-template-columns: 0.85fr 1.5fr;
+  gap: 22px;
+}
+
+.video-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.video-card {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  padding: 15px;
+  border: 1px solid #ffffff12;
+  border-radius: 13px;
+  cursor: pointer;
+  transition: 0.25s;
+  background: #ffffff05;
+}
+
+.video-card:hover,
+.video-card.active {
+  background: #8c6cff20;
+  border-color: #8c6cff80;
+  transform: translateY(-2px);
+}
+
+.video-icon {
+  min-width: 38px;
+  height: 38px;
+  display: grid;
+  place-items: center;
+  border-radius: 11px;
+  background: linear-gradient(135deg, #8c6cff, #5b5bd6);
+  color: white;
+}
+
+.video-info h4 {
+  font-size: 13px;
+  margin-bottom: 5px;
+}
+
+.video-info p {
+  font-size: 11px;
+  opacity: 0.65;
+  margin-bottom: 6px;
+}
+
+.video-info span {
+  font-size: 10px;
+  color: #a995ff;
+}
+
+.video-player {
+  min-width: 0;
+}
+
+.player-frame {
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  border-radius: 15px;
+  background: #080811;
+}
+
+.player-frame iframe {
+  width: 100%;
+  height: 100%;
+  border: 0;
+}
+
+.video-player h3 {
+  margin-top: 15px;
+  font-size: 16px;
+}
+
+.video-player > p {
+  margin-top: 7px;
+  font-size: 12px;
+  opacity: 0.65;
+}
+
+.empty-video {
+  min-height: 260px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  border: 1px dashed #ffffff30;
+  border-radius: 15px;
+  padding: 20px;
+}
+
+.empty-video div {
+  font-size: 35px;
+  color: #a995ff;
+  margin-bottom: 15px;
+}
+
+.empty-video h3 {
+  font-size: 15px;
+}
+
+.empty-video p {
+  font-size: 12px;
+  opacity: 0.6;
+  margin-top: 8px;
+}
+
+@media (max-width: 650px) {
+  .video-section {
+    padding: 16px;
+  }
+
+  .video-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .video-header {
+    align-items: flex-start;
+  }
+
+  .video-card {
+    padding: 12px;
+  }
+
+  .empty-video {
+    min-height: 180px;
+  }
+}

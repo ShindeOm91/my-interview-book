@@ -65,7 +65,7 @@
           Start Practicing <span>→</span>
         </button>
       </div>
-      <div class="hero-art">📚</div>
+      <div class="hero-art">🎯</div>
       <div class="hero-orb orb-one"></div>
       <div class="hero-orb orb-two"></div>
     </section>
@@ -229,6 +229,64 @@
       </section>
 
     </div>
+    <!-- Java Learning Videos -->
+    <section class="video-section glass" *ngIf="selectedCategory === 'Core Java'">
+    
+      <div class="video-header">
+        <div>
+          <h2>Java Learning Videos</h2>
+          <p>Watch and learn Java concepts directly inside My Interview Book.</p>
+        </div>
+        <span class="video-count">{{ videos.length }} Videos</span>
+      </div>
+    
+      <div class="video-layout">
+    
+        <!-- Video List -->
+        <div class="video-list">
+          <div class="video-card" *ngFor="let video of videos" [class.active]="selectedVideo?.id === video.id"
+            (click)="selectVideo(video)">
+    
+            <div class="video-icon">▶</div>
+    
+            <div class="video-info">
+              <h4>{{ video.title }}</h4>
+              <p>{{ video.description }}</p>
+              <span>{{ video.category }}</span>
+            </div>
+    
+          </div>
+        </div>
+    
+        <!-- YouTube Player -->
+        <div class="video-player">
+    
+          <ng-container *ngIf="selectedVideo; else noVideo">
+    
+            <div class="player-frame">
+              <iframe [src]="getVideoEmbedUrl(selectedVideo.youtubeUrl)" [title]="selectedVideo.title" frameborder="0"
+                allowfullscreen
+                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture">
+              </iframe>
+            </div>
+    
+            <h3>{{ selectedVideo.title }}</h3>
+            <p>{{ selectedVideo.description }}</p>
+    
+          </ng-container>
+    
+          <ng-template #noVideo>
+            <div class="empty-video">
+              <div>▶</div>
+              <h3>Select a video to start learning</h3>
+              <p>Your selected YouTube video will play here.</p>
+            </div>
+          </ng-template>
+    
+        </div>
+    
+      </div>
+    </section>
 
     <footer>
       Made with 💜 for your next big opportunity.
