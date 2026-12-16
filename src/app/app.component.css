@@ -697,3 +697,60 @@ footer { padding: 30px 0 10px; text-align: center; color: #777e9e; font-size: 10
     max-width: 100%;
   }
 }
+
+/* Question navigation */
+
+.question-navigation {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin: 20px 0;
+}
+
+.previous-btn,
+.next-btn {
+  padding: 11px 17px;
+  border: 1px solid #ffffff25;
+  border-radius: 10px;
+  background: linear-gradient(120deg, #8c6cff, #5b5bd6);
+  color: white;
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.previous-btn:disabled,
+.next-btn:disabled {
+  opacity: .35;
+  cursor: not-allowed;
+}
+
+.question-counter {
+  color: #a9a3c9;
+  font-size: 11px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+@media (max-width: 650px) {
+  .question-navigation {
+    position: sticky;
+    top: 0;
+    z-index: 5;
+    padding: 10px 0;
+    background: inherit;
+  }
+
+  .previous-btn,
+  .next-btn {
+    flex: 1;
+    padding: 13px 10px;
+  }
+}
+
+/* Light theme */
+.app-shell:not(.dark) .question-counter {
+  color: #77718e;
+}
+

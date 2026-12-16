@@ -100,4 +100,36 @@ export class AppComponent {
   toggleTheme(): void {
     this.darkMode = !this.darkMode;
   }
+  get currentQuestionIndex(): number {
+  if (!this.selectedQuestion) return -1;
+
+  return this.filteredQuestions.findIndex(
+    q => q.id === this.selectedQuestion?.id
+  );
+}
+
+get hasPreviousQuestion(): boolean {
+  return this.currentQuestionIndex > 0;
+}
+
+get hasNextQuestion(): boolean {
+  return this.currentQuestionIndex >= 0 &&
+    this.currentQuestionIndex < this.filteredQuestions.length - 1;
+}
+
+previousQuestion(): void {
+  if (!this.hasPreviousQuestion) return;
+
+  this.openQuestion(
+    this.filteredQuestions[this.currentQuestionIndex - 1]
+  );
+}
+
+nextQuestion(): void {
+  if (!this.hasNextQuestion) return;
+
+  this.openQuestion(
+    this.filteredQuestions[this.currentQuestionIndex + 1]
+  );
+}
 }

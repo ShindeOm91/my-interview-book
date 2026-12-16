@@ -184,6 +184,21 @@
           </p>
 
           <h2 class="answer-question">{{ q.question }}</h2>
+          <div class="question-navigation">
+          
+            <button class="previous-btn" (click)="previousQuestion()" [disabled]="!hasPreviousQuestion">
+              ← Previous
+            </button>
+          
+            <span class="question-counter">
+              {{ currentQuestionIndex + 1 }} / {{ filteredQuestions.length }}
+            </span>
+          
+            <button class="next-btn" (click)="nextQuestion()" [disabled]="!hasNextQuestion">
+              Next →
+            </button>
+          
+          </div>
 
           <button class="show-btn" (click)="toggleAnswer()">
             {{ showAnswer ? 'Hide Answer ↑' : 'Reveal Answer ↓' }}
