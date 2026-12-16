@@ -1,78 +1,125 @@
 
 <div class="app-shell" [class.dark]="darkMode">
 
-  <aside class="sidebar">
+  <aside class="sidebar glass">
     <div class="brand">
       <div class="brand-icon">IB</div>
       <div>
         <h2>Interview Book</h2>
-        <small>My Learning Space</small>
+        <small>MY LEARNING SPACE</small>
       </div>
     </div>
 
-    <p class="menu-label">MENU</p>
+    <p class="menu-label">WORKSPACE</p>
 
     <button class="nav-item"
       [class.active]="selectedCategory === 'All'"
       (click)="selectCategory('All')">
-      <span>▦</span> Dashboard
+      <span>⌂</span> Dashboard
     </button>
 
-    <p class="menu-label">CATEGORIES</p>
+    <p class="menu-label">MY SUBJECTS</p>
 
     <button *ngFor="let category of categories"
       class="nav-item"
       [class.active]="selectedCategory === category"
       (click)="selectCategory(category)">
-      <span>▸</span>
+      <span>▦</span>
       {{ category }}
       <span class="count">
         {{ category === 'All' ? questions.length : categoryCount(category) }}
       </span>
     </button>
 
-    <div class="sidebar-footer">Made for my growth 🚀</div>
+    <div class="sidebar-bottom">
+      <div class="sidebar-note">
+        <span>🚀</span>
+        <p>Small steps every day lead to big results.</p>
+      </div>
+      <small>MY INTERVIEW BOOK · 2026</small>
+    </div>
   </aside>
 
   <main class="main-content">
 
     <header class="topbar">
       <div>
-        <h1>My Interview Preparation</h1>
-        <p>Learn, revise and crack your next interview.</p>
+        <p class="eyebrow">YOUR PERSONAL LEARNING SPACE</p>
+        <h1>Welcome back, Developer! 👋</h1>
+        <p class="subtitle">Keep learning. Keep building. Keep growing.</p>
       </div>
+
       <button class="theme-btn" (click)="toggleTheme()">
-        {{ darkMode ? '☀️ Light' : '🌙 Dark' }}
+        {{ darkMode ? '☀️ Light Mode' : '🌙 Dark Mode' }}
       </button>
     </header>
 
+    <section class="hero glass">
+      <div>
+        <span class="hero-tag">✦ YOUR INTERVIEW JOURNEY</span>
+        <h2>Prepare today.<br/>Crack it tomorrow.</h2>
+        <p>Your knowledge is your biggest strength. Make every revision count.</p>
+        <button class="hero-btn" (click)="startPractice()">
+          Start Practicing <span>→</span>
+        </button>
+      </div>
+      <div class="hero-art">📚</div>
+      <div class="hero-orb orb-one"></div>
+      <div class="hero-orb orb-two"></div>
+    </section>
+
+    <section class="section-heading">
+      <div>
+        <h2>Your Overview</h2>
+        <p>A quick look at your preparation</p>
+      </div>
+      <span class="live-label">● LEARNING MODE</span>
+    </section>
+
     <section class="stats-grid">
-      <div class="stat-card">
+      <div class="stat-card glass">
+        <div class="stat-icon purple">▤</div>
         <span>Total Questions</span>
         <h2>{{ questions.length }}</h2>
-        <small>Ready to revise</small>
+        <small>Questions to master</small>
       </div>
-      <div class="stat-card">
+
+      <div class="stat-card glass">
+        <div class="stat-icon blue">▦</div>
         <span>Categories</span>
         <h2>{{ totalCategories }}</h2>
         <small>Technical subjects</small>
       </div>
-      <div class="stat-card">
+
+      <div class="stat-card glass">
+        <div class="stat-icon green">✦</div>
         <span>Intermediate</span>
         <h2>{{ intermediateCount }}</h2>
-        <small>Experience-level questions</small>
+        <small>Experience-level topics</small>
       </div>
-      <div class="stat-card">
+
+      <div class="stat-card glass">
+        <div class="stat-icon orange">⚡</div>
         <span>Advanced</span>
         <h2>{{ advancedCount }}</h2>
-        <small>Advanced preparation</small>
+        <small>Challenge yourself</small>
       </div>
     </section>
 
-    <section class="toolbar">
-      <input type="text"
-        [(ngModel)]="searchText"
-        placeholder="Search questions, answers or topics..." />
+    <section class="section-heading">
+      <div>
+        <h2>Explore Questions</h2>
+        <p>Find a topic and start learning</p>
+      </div>
+    </section>
+
+    <section class="toolbar glass">
+      <div class="search-box">
+        <span>⌕</span>
+        <input type="text"
+          [(ngModel)]="searchText"
+          placeholder="Search questions, answers or topics..." />
+      </div>
 
       <button class="practice-btn" (click)="startPractice()">
         ⚡ Practice Mode
@@ -81,10 +128,13 @@
 
     <div class="content-grid">
 
-      <section class="question-panel">
+      <section class="question-panel glass">
         <div class="panel-heading">
-          <h2>{{ selectedCategory }}</h2>
-          <p>{{ filteredQuestions.length }} questions available</p>
+          <div>
+            <h2>{{ selectedCategory }}</h2>
+            <p>{{ filteredQuestions.length }} questions available</p>
+          </div>
+          <span class="panel-icon">▤</span>
         </div>
 
         <div *ngFor="let q of filteredQuestions"
@@ -100,20 +150,21 @@
           </div>
 
           <h3>{{ q.question }}</h3>
-          <small>{{ q.category }}</small>
+          <small>{{ q.category }} <span>→</span></small>
         </div>
 
         <p *ngIf="filteredQuestions.length === 0" class="empty">
-          No questions found.
+          No questions found. Try another search.
         </p>
       </section>
 
-      <section class="answer-panel">
+      <section class="answer-panel glass">
 
         <div *ngIf="!selectedQuestion" class="welcome">
-          <div class="welcome-icon">📚</div>
-          <h2>Select a Question</h2>
-          <p>Select any question from the list to read its answer.</p>
+          <div class="welcome-icon">✧</div>
+          <h2>Your learning space</h2>
+          <p>Select a question to explore its answer and code example.</p>
+          <span class="welcome-hint">CHOOSE A QUESTION TO BEGIN</span>
         </div>
 
         <div *ngIf="selectedQuestion as q">
@@ -124,28 +175,28 @@
           </div>
 
           <p class="section-label">
-            {{ practiceMode ? 'PRACTICE QUESTION' : 'INTERVIEW QUESTION' }}
+            {{ practiceMode ? '⚡ PRACTICE QUESTION' : '✦ INTERVIEW QUESTION' }}
           </p>
 
           <h2 class="answer-question">{{ q.question }}</h2>
 
           <button class="show-btn" (click)="toggleAnswer()">
-            {{ showAnswer ? 'Hide Answer' : 'Show Answer' }}
+            {{ showAnswer ? 'Hide Answer ↑' : 'Reveal Answer ↓' }}
           </button>
 
           <div *ngIf="showAnswer" class="answer-content">
 
-            <h3>Answer</h3>
+            <h3>💡 Explanation</h3>
             <p class="answer-text">{{ q.answer }}</p>
 
-            <div *ngIf="q.codeExample">
-              <h3>Code Example</h3>
+            <div *ngIf="q.codeExample" class="code-section">
+              <h3>⌘ Code Example</h3>
               <div class="code-header">{{ q.language || 'Code' }}</div>
               <pre><code>{{ q.codeExample }}</code></pre>
             </div>
 
             <div class="important-section">
-              <h3>Important Points</h3>
+              <h3>✦ Key Takeaways</h3>
               <ul>
                 <li *ngFor="let point of q.importantPoints">
                   {{ point }}
@@ -156,10 +207,12 @@
           </div>
         </div>
       </section>
+
     </div>
 
     <footer>
-      My Interview Book © 2026 · Keep Learning, Keep Growing.
+      Made with 💜 for your next big opportunity.
+      <br/>My Interview Book © 2026
     </footer>
 
   </main>
